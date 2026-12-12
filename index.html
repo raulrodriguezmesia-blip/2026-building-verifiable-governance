@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026: Building Verifiable Governance for AI — Raúl Rodríguez Mesía</title>
+  <meta name="description" content="2026 editorial manifesto: How four AI governance explorations converged around verifiable trust. Raúl Rodríguez Mesía — Handshake Learn 2026 Year in Review." />
+  <meta property="og:title" content="2026: Building Verifiable Governance for AI" />
+  <meta property="og:description" content="An intellectual manifesto on why intelligence alone doesn't create trust in AI systems — governance does." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026: Building Verifiable Governance for AI" />
+  <meta name="twitter:description" content="An intellectual manifesto on why intelligence alone doesn't create trust in AI systems — governance does." />
+
+  <!-- Load Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load refined editorial typography: Newsreader (serif display/body), Inter (sans), JetBrains Mono (mono accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            surface: '#F3EFE9',
+            ink: '#161615',
+            muted: '#5A5854',
+            rule: '#E2DDD5',
+            accent: '#1E3A2F',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base editorial palette and typography refinements */
+    body {
+      background-color: #FAF8F5;
+      color: #161615;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .editorial-serif {
+      font-family: 'Newsreader', Georgia, Cambria, serif;
+    }
+
+    .editorial-mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    /* Smooth subtle entrance for manifesto sections */
+    .manifesto-card {
+      transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
+    }
+
+    .manifesto-card.is-active {
+      border-color: #1E3A2F;
+      background-color: #FFFFFF;
+    }
+
+    /* Slide focus mode styling when viewing one act at a time */
+    .slide-mode .manifesto-section {
+      display: none;
+    }
+
+    .slide-mode .manifesto-section.is-current-slide {
+      display: block;
+      animation: fadeSlideIn 260ms ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Print / export friendly rules */
+    @media print {
+      .no-print,
+      header.sticky-chrome,
+      #slide-controls,
+      #keyboard-hint {
+        display: none !important;
+      }
+
+      body {
+        background-color: #FFFFFF !important;
+        color: #161615 !important;
+      }
+
+      .slide-mode .manifesto-section {
+        display: block !important;
+      }
+
+      .manifesto-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border-color: #D4CFC7 !important;
+        box-shadow: none !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        padding-top: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-paper text-ink selection:bg-accent selection:text-white">
+  <!-- Top reading progress bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-0.5 bg-rule/60 no-print" aria-hidden="true">
+    <div id="progress-bar" class="h-full w-0 bg-accent transition-[width] duration-150 ease-out"></div>
+  </div>
+
+  <!-- Minimalist Sticky Editorial Header -->
+  <header class="sticky top-0 z-40 border-b border-rule/80 bg-paper/90 backdrop-blur-md sticky-chrome">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="editorial-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+          2026 Monograph
+        </span>
+        <span class="hidden sm:inline text-rule">/</span>
+        <span class="truncate text-sm font-medium text-ink">
+          Building Verifiable Governance for AI
+        </span>
+      </div>
+
+      <!-- Reading mode & print controls -->
+      <div class="flex items-center gap-2 no-print">
+        <div
+          class="inline-flex rounded-full border border-rule bg-surface p-0.5 text-xs"
+          role="group"
+          aria-label="Reading mode"
+        >
+          <button
+            id="mode-scroll-btn"
+            type="button"
+            class="rounded-full bg-ink px-3 py-1 font-medium text-paper transition-colors"
+            aria-pressed="true"
+          >
+            Essay
+          </button>
+          <button
+            id="mode-slide-btn"
+            type="button"
+            class="rounded-full px-3 py-1 font-medium text-muted hover:text-ink transition-colors"
+            aria-pressed="false"
+          >
+            Slides (1–7)
+          </button>
+        </div>
+
+        <button
+          id="print-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-full border border-rule bg-white px-3 py-1 text-xs font-medium text-ink hover:border-ink transition-colors"
+          title="Print or save as PDF"
+        >
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Act Index Strip -->
+    <nav
+      aria-label="Manifesto sections"
+      class="border-t border-rule/60 bg-surface/60 overflow-x-auto no-print"
+    >
+      <div class="mx-auto flex max-w-5xl items-center gap-1.5 px-4 py-2 sm:px-6 lg:px-8">
+        <button data-target="0" type="button" class="act-pill shrink-0 rounded-full px-2.5 py-1 editorial-mono text-[11px] text-ink bg-white border border-rule">
+          00. Premise
+        </button>
+        <button data-target="1" type="button" class="act-pill shrink-0 rounded-full px-2.5 py-1 editorial-mono text-[11px] text-muted hover:text-ink">
+          01. Act I · Build
+        </button>
+        <button data-target="2" type="button" class="act-pill shrink-0 rounded-full px-2.5 py-1 editorial-mono text-[11px] text-muted hover:text-ink">
+          02. Act II · Discover
+        </button>
+        <button data-target="3" type="button" class="act-pill shrink-0 rounded-full px-2.5 py-1 editorial-mono text-[11px] text-muted hover:text-ink">
+          03. Act III · Synthesize
+        </button>
+        <button data-target="4" type="button" class="act-pill shrink-0 rounded-full px-2.5 py-1 editorial-mono text-[11px] text-muted hover:text-ink">
+          04. Act IV · Thesis
+        </button>
+        <button data-target="5" type="button" class="act-pill shrink-0 rounded-full px-2.5 py-1 editorial-mono text-[11px] text-muted hover:text-ink">
+          05. Act V · Validation
+        </button>
+        <button data-target="6" type="button" class="act-pill shrink-0 rounded-full px-2.5 py-1 editorial-mono text-[11px] text-muted hover:text-ink">
+          06. Conclusion
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Editorial Container -->
+  <main id="manifesto-root" class="mx-auto max-w-4xl px-4 pt-10 pb-20 sm:px-6 sm:pt-14 lg:px-8">
+    <!-- Hero / Opening Header -->
+    <section
+      data-index="0"
+      class="manifesto-section manifesto-card rounded-2xl border border-rule bg-white/80 p-6 sm:p-10 lg:p-12 shadow-[0_1px_2px_rgba(22,22,21,0.03)] mb-8"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-5 mb-8">
+        <span class="editorial-mono text-xs uppercase tracking-[0.16em] text-accent font-medium">
+          Handshake Learn · 2026 Year in Review
+        </span>
+        <span class="editorial-mono text-xs text-muted">
+          By Raúl Rodríguez Mesía
+        </span>
+      </div>
+
+      <p class="editorial-mono text-xs uppercase tracking-[0.18em] text-muted mb-3">
+        Intellectual Manifesto
+      </p>
+
+      <h1 class="editorial-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-normal tracking-[-0.02em] leading-[1.08] text-ink mb-6">
+        2026: Building Verifiable Governance for AI
+      </h1>
+
+      <p class="editorial-serif italic text-xl sm:text-2xl leading-[1.45] text-muted max-w-3xl mb-8">
+        An account of how four technical explorations converged around a single discipline: making autonomous and assisted systems accountable, bounded, and worthy of human trust.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-rule pt-6 text-sm">
+        <div>
+          <p class="editorial-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-1">Author</p>
+          <p class="font-medium text-ink">Raúl Rodríguez Mesía</p>
+        </div>
+        <div>
+          <p class="editorial-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-1">Core Lens</p>
+          <p class="font-medium text-ink">Verifiable Governance</p>
+        </div>
+        <div>
+          <p class="editorial-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-1">Submission</p>
+          <p class="font-medium text-ink">Handshake Learn Challenge</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT I: BUILD -->
+    <section
+      data-index="1"
+      class="manifesto-section manifesto-card rounded-2xl border border-rule bg-white/80 p-6 sm:p-10 lg:p-12 mb-8"
+    >
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <span class="editorial-mono text-xs uppercase tracking-[0.18em] text-muted">
+          Act I · Build
+        </span>
+        <span class="editorial-mono text-xs text-muted">01 / 06</span>
+      </div>
+
+      <h2 class="editorial-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] leading-[1.15] text-ink mb-5">
+        Started 2026 building AI systems across four distinct efforts.
+      </h2>
+
+      <p class="text-base sm:text-[1.05rem] leading-[1.75] text-ink/90 mb-8 max-w-3xl">
+        At the start of 2026, the work looked like separate engineering prototypes—each focused on a concrete problem in how software reasons, acts, remembers, and gets judged. Only over time did it become clear that they were probing the same fault line.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <article class="rounded-xl border border-rule bg-paper/70 p-5">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="editorial-serif text-xl font-medium text-ink">EROS AI</h3>
+            <span class="editorial-mono text-[11px] uppercase tracking-wider text-muted">System 01</span>
+          </div>
+          <p class="text-sm leading-relaxed text-muted">
+            Early exploration into structured evaluation and quality judgment for AI outputs.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-rule bg-paper/70 p-5">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="editorial-serif text-xl font-medium text-ink">GhostProof</h3>
+            <span class="editorial-mono text-[11px] uppercase tracking-wider text-muted">System 02</span>
+          </div>
+          <p class="text-sm leading-relaxed text-muted">
+            Focused on verifiable decision records and evidentiary justification behind choices.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-rule bg-paper/70 p-5">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="editorial-serif text-xl font-medium text-ink">Runtime Sentinel</h3>
+            <span class="editorial-mono text-[11px] uppercase tracking-wider text-muted">System 03</span>
+          </div>
+          <p class="text-sm leading-relaxed text-muted">
+            Focused on observing, constraining, and auditing actions as they execute in real time.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-rule bg-paper/70 p-5">
+          <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h3 class="editorial-serif text-xl font-medium text-ink">Mnemosyne</h3>
+            <span class="editorial-mono text-[11px] uppercase tracking-wider text-muted">System 04</span>
+          </div>
+          <p class="text-sm leading-relaxed text-muted">
+            Focused on durable memory with provenance so context and outcomes are not lost to time.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACT II: DISCOVER -->
+    <section
+      data-index="2"
+      class="manifesto-section manifesto-card rounded-2xl border border-rule bg-white/80 p-6 sm:p-10 lg:p-12 mb-8"
+    >
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <span class="editorial-mono text-xs uppercase tracking-[0.18em] text-muted">
+          Act II · Discover
+        </span>
+        <span class="editorial-mono text-xs text-muted">02 / 06</span>
+      </div>
+
+      <h2 class="editorial-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] leading-[1.15] text-ink mb-6">
+        Not just smarter—verifiable and trustworthy.
+      </h2>
+
+      <blockquote class="border-l-2 border-accent pl-5 sm:pl-7 py-1 my-6">
+        <p class="editorial-serif text-2xl sm:text-3xl leading-[1.35] text-ink">
+          "How do we make AI systems trustworthy?"
+        </p>
+      </blockquote>
+
+      <p class="text-base sm:text-[1.05rem] leading-[1.75] text-ink/90 max-w-3xl">
+        Capability alone does not settle whether a system can be relied upon when stakes rise. A model can produce fluent answers and still lack verifiable grounds, explicit limits, or an audit trail. Trust requires more than raw intelligence: it requires systems whose reasoning, boundaries, and actions can be inspected and governed.
+      </p>
+    </section>
+
+    <!-- ACT III: SYNTHESIZE -->
+    <section
+      data-index="3"
+      class="manifesto-section manifesto-card rounded-2xl border border-rule bg-white/80 p-6 sm:p-10 lg:p-12 mb-8"
+    >
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <span class="editorial-mono text-xs uppercase tracking-[0.18em] text-muted">
+          Act III · Synthesize
+        </span>
+        <span class="editorial-mono text-xs text-muted">03 / 06</span>
+      </div>
+
+      <h2 class="editorial-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] leading-[1.15] text-ink mb-5">
+        Four faces of the same problem.
+      </h2>
+
+      <p class="text-base sm:text-[1.05rem] leading-[1.75] text-ink/90 mb-8 max-w-3xl">
+        Seen together, those four projects map cleanly onto four distinct dimensions of trustworthy operation. Trust breaks down if any single link is missing.
+      </p>
+
+      <div class="divide-y divide-rule rounded-xl border border-rule bg-paper/70 overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 py-4">
+          <div class="flex items-center gap-3">
+            <span class="editorial-mono text-xs text-muted">01</span>
+            <span class="font-medium text-ink">Decisions</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="editorial-mono text-xs text-muted" aria-hidden="true">-></span>
+            <span class="editorial-serif text-lg text-accent font-medium">GhostProof</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 py-4">
+          <div class="flex items-center gap-3">
+            <span class="editorial-mono text-xs text-muted">02</span>
+            <span class="font-medium text-ink">Actions</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="editorial-mono text-xs text-muted" aria-hidden="true">-></span>
+            <span class="editorial-serif text-lg text-accent font-medium">Runtime Sentinel</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 py-4">
+          <div class="flex items-center gap-3">
+            <span class="editorial-mono text-xs text-muted">03</span>
+            <span class="font-medium text-ink">Memory</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="editorial-mono text-xs text-muted" aria-hidden="true">-></span>
+            <span class="editorial-serif text-lg text-accent font-medium">Mnemosyne</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 py-4">
+          <div class="flex items-center gap-3">
+            <span class="editorial-mono text-xs text-muted">04</span>
+            <span class="font-medium text-ink">Evaluation</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="editorial-mono text-xs text-muted" aria-hidden="true">-></span>
+            <span class="editorial-serif text-lg text-accent font-medium">EROS AI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: THESIS -->
+    <section
+      data-index="4"
+      class="manifesto-section manifesto-card rounded-2xl border border-rule bg-surface/90 p-6 sm:p-10 lg:p-12 mb-8"
+    >
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <span class="editorial-mono text-xs uppercase tracking-[0.18em] text-accent font-medium">
+          Act IV · Thesis
+        </span>
+        <span class="editorial-mono text-xs text-muted">04 / 06</span>
+      </div>
+
+      <h2 class="editorial-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-normal tracking-[-0.015em] leading-[1.2] text-ink mb-6">
+        Intelligence determines what an agent can do. Governance determines whether people will trust it.
+      </h2>
+
+      <p class="text-base sm:text-[1.05rem] leading-[1.75] text-ink/85 max-w-3xl">
+        Capabilities expand performance; governance establishes accountability. Clear rules, recorded evidence, bounded execution, traceable memory, and honest evaluation are what turn raw capability into something people can depend on.
+      </p>
+    </section>
+
+    <!-- ACT V: VALIDATION -->
+    <section
+      data-index="5"
+      class="manifesto-section manifesto-card rounded-2xl border border-rule bg-white/80 p-6 sm:p-10 lg:p-12 mb-8"
+    >
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <span class="editorial-mono text-xs uppercase tracking-[0.18em] text-muted">
+          Act V · Validation
+        </span>
+        <span class="editorial-mono text-xs text-muted">05 / 06</span>
+      </div>
+
+      <h2 class="editorial-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] leading-[1.15] text-ink mb-5">
+        Observational validation: knowing where authority ends.
+      </h2>
+
+      <p class="text-base sm:text-[1.05rem] leading-[1.75] text-ink/90 mb-8 max-w-3xl">
+        During a real-world interaction with an AI system, a practical pattern stood out: confidence increased when the system recognized its own limits rather than attempting to supply an answer beyond its scope. In practice, trust is tested not by how much a system claims to resolve, but by how reliably it operates at its boundary—enforcing clear boundaries, communicating uncertainty plainly, and escalating appropriately when human judgment is required.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-xl border border-rule bg-paper/70 p-5">
+          <p class="editorial-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-2">01 · Boundaries</p>
+          <p class="text-sm leading-relaxed text-ink/90">
+            Recognizes when a request exceeds its scope or authority rather than improvising past its limit.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-rule bg-paper/70 p-5">
+          <p class="editorial-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-2">02 · Uncertainty</p>
+          <p class="text-sm leading-relaxed text-ink/90">
+            Communicates uncertainty clearly instead of masking ambiguity behind confident phrasing.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-rule bg-paper/70 p-5">
+          <p class="editorial-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-2">03 · Escalation</p>
+          <p class="text-sm leading-relaxed text-ink/90">
+            Hands off cleanly when resolution requires human judgment or external authority.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section
+      data-index="6"
+      class="manifesto-section manifesto-card rounded-2xl border border-accent/40 bg-white p-6 sm:p-10 lg:p-12 shadow-[0_2px_10px_rgba(30,58,47,0.04)]"
+    >
+      <div class="flex items-center justify-between gap-4 mb-5">
+        <span class="editorial-mono text-xs uppercase tracking-[0.18em] text-accent font-medium">
+          Conclusion
+        </span>
+        <span class="editorial-mono text-xs text-muted">06 / 06</span>
+      </div>
+
+      <div class="space-y-6 max-w-3xl">
+        <p class="editorial-serif text-2xl sm:text-3xl leading-[1.38] text-ink">
+          I didn't spend 2026 building four projects. I spent 2026 answering one question from four different angles: How do we make AI systems trustworthy?
+        </p>
+
+        <div class="border-t border-rule pt-6 space-y-2">
+          <p class="editorial-serif text-xl sm:text-2xl leading-[1.4] text-ink font-medium">
+            I started the year building AI systems.
+          </p>
+          <p class="editorial-serif text-xl sm:text-2xl leading-[1.4] text-accent font-medium">
+            I ended the year building trust.
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer metadata inside concluding card -->
+      <footer class="mt-10 pt-6 border-t border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
+        <span class="editorial-mono">Raúl Rodríguez Mesía · 2026</span>
+        <span>Prepared for the Handshake Learn 2026 Year in Review Challenge</span>
+      </footer>
+    </section>
+
+    <!-- Slide Navigation Bar (shown in Slides mode or quick step navigation) -->
+    <div
+      id="slide-controls"
+      class="mt-8 flex items-center justify-between gap-4 rounded-xl border border-rule bg-surface px-4 py-3 no-print"
+    >
+      <button
+        id="prev-btn"
+        type="button"
+        class="rounded-lg border border-rule bg-white px-4 py-2 text-xs font-medium text-ink hover:border-ink disabled:opacity-40 disabled:pointer-events-none transition-colors"
+      >
+        <- Previous
+      </button>
+
+      <span id="slide-counter" class="editorial-mono text-xs text-muted">
+        Section 1 of 7
+      </span>
+
+      <button
+        id="next-btn"
+        type="button"
+        class="rounded-lg bg-accent px-4 py-2 text-xs font-medium text-white hover:opacity-95 disabled:opacity-40 disabled:pointer-events-none transition-opacity"
+      >
+        Next ->
+      </button>
+    </div>
+
+    <p id="keyboard-hint" class="mt-4 text-center editorial-mono text-[11px] text-muted no-print">
+      Tip: Use Left / Right arrow keys to step through sections or switch to Slides mode above.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        const body = document.body;
+        const sections = Array.from(document.querySelectorAll('.manifesto-section'));
+        const pills = Array.from(document.querySelectorAll('.act-pill'));
+        const progressBar = document.getElementById('progress-bar');
+        const modeScrollBtn = document.getElementById('mode-scroll-btn');
+        const modeSlideBtn = document.getElementById('mode-slide-btn');
+        const printBtn = document.getElementById('print-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const slideCounter = document.getElementById('slide-counter');
+
+        let currentIndex = 0;
+        let isSlideMode = false;
+
+        /**
+         * Updates active pill styles, slide visibility, and navigation button states.
+         */
+        function setActiveSection(index, shouldScroll = false) {
+          if (!sections.length) return;
+          const clamped = Math.max(0, Math.min(index, sections.length - 1));
+          currentIndex = clamped;
+
+          sections.forEach((sec, idx) => {
+            sec.classList.toggle('is-active', idx === clamped);
+            sec.classList.toggle('is-current-slide', idx === clamped);
+          });
+
+          pills.forEach((pill, idx) => {
+            const active = idx === clamped;
+            pill.classList.toggle('bg-white', active);
+            pill.classList.toggle('text-ink', active);
+            pill.classList.toggle('border', active);
+            pill.classList.toggle('border-rule', active);
+            pill.classList.toggle('text-muted', !active);
+          });
+
+          if (slideCounter) {
+            slideCounter.textContent = `Section ${clamped + 1} of ${sections.length}`;
+          }
+          if (prevBtn) prevBtn.disabled = clamped === 0;
+          if (nextBtn) nextBtn.disabled = clamped === sections.length - 1;
+
+          if (isSlideMode) {
+            const pct = ((clamped + 1) / sections.length) * 100;
+            if (progressBar) progressBar.style.width = `${pct}%`;
+            if (shouldScroll) {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          } else if (shouldScroll) {
+            const targetEl = sections[clamped];
+            if (targetEl) {
+              const headerOffset = 108;
+              const y = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+              window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+            }
+          }
+        }
+
+        /**
+         * Toggles between continuous editorial essay view and discrete slide view.
+         */
+        function setReadingMode(slideEnabled) {
+          isSlideMode = Boolean(slideEnabled);
+          body.classList.toggle('slide-mode', isSlideMode);
+
+          if (modeScrollBtn && modeSlideBtn) {
+            modeScrollBtn.setAttribute('aria-pressed', String(!isSlideMode));
+            modeSlideBtn.setAttribute('aria-pressed', String(isSlideMode));
+
+            if (isSlideMode) {
+              modeSlideBtn.className = 'rounded-full bg-ink px-3 py-1 font-medium text-paper transition-colors';
+              modeScrollBtn.className = 'rounded-full px-3 py-1 font-medium text-muted hover:text-ink transition-colors';
+            } else {
+              modeScrollBtn.className = 'rounded-full bg-ink px-3 py-1 font-medium text-paper transition-colors';
+              modeSlideBtn.className = 'rounded-full px-3 py-1 font-medium text-muted hover:text-ink transition-colors';
+            }
+          }
+
+          setActiveSection(currentIndex, true);
+          if (!isSlideMode) {
+            updateScrollProgress();
+          }
+        }
+
+        /**
+         * Updates top progress bar and active section while scrolling in Essay mode.
+         */
+        function updateScrollProgress() {
+          if (isSlideMode || !progressBar) return;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+          progressBar.style.width = `${progress}%`;
+
+          const referenceLine = window.scrollY + 180;
+          let activeIdx = 0;
+          sections.forEach((sec, idx) => {
+            if (sec.offsetTop <= referenceLine) {
+              activeIdx = idx;
+            }
+          });
+          if (activeIdx !== currentIndex) {
+            currentIndex = activeIdx;
+            pills.forEach((pill, idx) => {
+              const active = idx === currentIndex;
+              pill.classList.toggle('bg-white', active);
+              pill.classList.toggle('text-ink', active);
+              pill.classList.toggle('border', active);
+              pill.classList.toggle('border-rule', active);
+              pill.classList.toggle('text-muted', !active);
+            });
+            sections.forEach((sec, idx) => {
+              sec.classList.toggle('is-active', idx === currentIndex);
+            });
+            if (slideCounter) {
+              slideCounter.textContent = `Section ${currentIndex + 1} of ${sections.length}`;
+            }
+            if (prevBtn) prevBtn.disabled = currentIndex === 0;
+            if (nextBtn) nextBtn.disabled = currentIndex === sections.length - 1;
+          }
+        }
+
+        // Bind pill navigation buttons
+        pills.forEach((pill) => {
+          pill.addEventListener('click', () => {
+            const idx = Number(pill.getAttribute('data-target') || 0);
+            setActiveSection(idx, true);
+          });
+        });
+
+        // Bind mode toggles
+        if (modeScrollBtn) {
+          modeScrollBtn.addEventListener('click', () => setReadingMode(false));
+        }
+        if (modeSlideBtn) {
+          modeSlideBtn.addEventListener('click', () => setReadingMode(true));
+        }
+
+        // Bind previous / next buttons
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => setActiveSection(currentIndex - 1, true));
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => setActiveSection(currentIndex + 1, true));
+        }
+
+        // Bind print / export button
+        if (printBtn) {
+          printBtn.addEventListener('click', () => {
+            window.print();
+          });
+        }
+
+        // Support Left / Right arrow keys when focus is not inside an input/textarea
+        document.addEventListener('keydown', (event) => {
+          const tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : '';
+          if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            setActiveSection(currentIndex + 1, true);
+          } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            setActiveSection(currentIndex - 1, true);
+          }
+        });
+
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        setActiveSection(0, false);
+        updateScrollProgress();
+      } catch (err) {
+        console.error('Manifesto navigation error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
